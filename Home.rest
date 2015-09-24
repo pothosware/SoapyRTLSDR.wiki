@@ -1,0 +1,85 @@
+==========================================
+Soapy SDR plugin for RTL-SDR
+==========================================
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/SoapySDR/images/soapy_sdr_logo.png
+
+The Soapy RTL-SDR project provides a plugin module to use the SDR Play device within the SoapySDR API and software that supports SoapySDR.
+
+.. contents:: SoapyRTLSDR table of contents
+
+^^^^^^^^^^^^^^^^^^^^^^^
+Installers
+^^^^^^^^^^^^^^^^^^^^^^^
+
+* This is a new module, no installers are available yet
+
+^^^^^^^^^^^^^^^^^^^^^^^
+Dependencies
+^^^^^^^^^^^^^^^^^^^^^^^
+
+* Install librtl-sdr - http://sdr.osmocom.org/trac/wiki/rtl-sdr
+* Install SoapySDR: https://github.com/pothosware/SoapySDR/wiki
+
+Or install rtl-sdr packages on Ubuntu:
+::
+
+    sudo apt-get install rtl-sdr librtlsdr-dev
+
+^^^^^^^^^^^^^^^^^^^^^^^
+Building Soapy RTL-SDR
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The CMake build system will locate librtl-sdr and SoapySDR development files on your system.
+The plugin module will be built and installed into the SoapySDR modules directories.
+
+::
+
+    git clone https://github.com/pothosware/SoapyRTLSDR.git
+    cd SoapyRTLSDR
+    mkdir build
+    cd build
+    cmake ..
+    make
+    sudo make install
+
+^^^^^^^^^^^^^^^^^^^^^^^
+Detecting the RTL-SDR
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Use the SoapySDRUtil application to see if SoapySDR can detect your device.
+In this example, lets use the --probe option to print information about the RTL-SDR:
+::
+
+    SoapySDRUtil --probe="driver=rtlsdr"
+    ######################################################
+    ## Soapy SDR -- the SDR abstraction library
+    ######################################################
+
+    Probe device driver=rtl
+    Using device #0 Realtek RTL2838UHIDIR SN: 00000001
+    Found Rafael Micro R820T tuner
+
+    ----------------------------------------------------
+    -- Device identification
+    ----------------------------------------------------
+      driver=rtl
+      hardware=rtl
+
+    ----------------------------------------------------
+    -- Peripheral summary
+    ----------------------------------------------------
+      Channels: 1 Rx, 0 Tx
+      Timestamps: NO
+
+    ----------------------------------------------------
+    -- RX Channel 0
+    ----------------------------------------------------
+      Full-duplex: YES
+      Antennas: RX
+      Full gain range: [0, 49.6] dB
+        LNA gain range: [0, 49.6] dB
+      Full freq range: [24, 1766] MHz
+        RF freq range: [24, 1766] MHz
+        CORR freq range:  MHz
+      Sample rates: [0.25, 2.56] MHz
