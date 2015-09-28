@@ -4,7 +4,7 @@ Soapy SDR plugin for RTL-SDR
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/SoapySDR/images/soapy_sdr_logo.png
 
-The Soapy RTL-SDR project provides a plugin module to use the SDR Play device within the SoapySDR API and software that supports SoapySDR.
+The Soapy RTL-SDR project provides a plugin module to use the RTL-SDR dongle within the SoapySDR API and software that supports SoapySDR.
 
 .. contents:: SoapyRTLSDR table of contents
 
