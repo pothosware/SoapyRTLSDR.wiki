@@ -53,65 +53,56 @@ Use the SoapySDRUtil application to see if SoapySDR can detect your device.
 In this example, lets use the --probe option to print information about the RTL-SDR:
 ::
 
-    SoapySDRUtil --probe="driver=rtlsdr"
+    $ SoapySDRUtil --probe="driver=rtlsdr"
     ######################################################
-    ## Soapy SDR -- the SDR abstraction library
+    ##     Soapy SDR -- the SDR abstraction library     ##
     ######################################################
-
+    
     Probe device driver=rtlsdr
-    linux; GNU C++ version 4.8.2; Boost_105400; UHD_003.008.004-0-unknown
-
-    [DEBUG] RTL-SDR Devices: 1
-    [DEBUG] Device #0: Generic RTL2832U OEM
-    [DEBUG]         Manufacturer: Realtek, Product Name: RTL2838UHIDIR, Serial: 00000001
     Found Rafael Micro R820T tuner
-    [DEBUG]          Tuner type: Rafael Micro R820T
-    [DEBUG] Found RTL-SDR Device using device index parameter 'rtl' = 0
-    [DEBUG] RTL-SDR opening device 0
     Found Rafael Micro R820T tuner
-    [DEBUG] RTL-SDR Using buffer length 16384
-    [DEBUG] RTL-SDR Using 16 buffers
-    [DEBUG] RTL-SDR direct sampling mode 0
-    [DEBUG] RTL-SDR I/Q swap: No
-    [DEBUG] RTL-SDR offset_tune mode: No
-    [DEBUG] RTL-SDR PPM: 0
-    [DEBUG] RTL-SDR Tuner type: Rafael Micro R820T
-
+    
     ----------------------------------------------------
     -- Device identification
     ----------------------------------------------------
       driver=RTLSDR
-      hardware=RTLSDR
-      _help=SoapyRTLSDR Driver
-     Address:        https://github.com/pothosware/SoapyRTLSDR
-     Buffer Size     [bufflen]: default 16384
-     Buffer Count    [buffers]: default 16
-     Direct Sampling [direct_samp]: 0 = Off, 1 = I ADC, 2 = Q ADC
-     Offset Tuning   [offset_tune]: 0 = Off, 1 = On
-     Swap I/Q        [iq_swap]: 0 = Off, 1 = On
-     Freq Correction [corr]: Default 0 (parts per million)
-
-      buflen=16384
-      corr=0
-      direct_samp=0
-      iq_swap=0
-      num_buffers=16
-      offset_tune=0
+      hardware=R820T
+      origin=https://github.com/pothosware/SoapyRTLSDR
       rtl=0
-
+    
     ----------------------------------------------------
     -- Peripheral summary
     ----------------------------------------------------
       Channels: 1 Rx, 0 Tx
       Timestamps: NO
-
+      Other Settings:
+         * Direct Sampling - RTL-SDR Direct Sampling Mode
+           [key=direct_samp, default=0, type=string, options=(0, 1, 2)]
+         * Offset Tune - RTL-SDR Offset Tuning Mode
+           [key=offset_tune, default=false, type=bool]
+         * I/Q Swap - RTL-SDR I/Q Swap Mode
+           [key=iq_swap, default=false, type=bool]
+         * Digital AGC - RTL-SDR digital AGC Mode
+           [key=digital_agc, default=false, type=bool]
+    
     ----------------------------------------------------
     -- RX Channel 0
     ----------------------------------------------------
       Full-duplex: YES
+      Supports AGC: YES
+      Stream formats: CS8, CS16, CF32
+      Native format: CS8 [full-scale=128]
+      Stream args:
+         * Buffer Size - Number of bytes per buffer, multiples of 512 only.
+           [key=bufflen, units=bytes, default=262144, type=int]
+         * Ring buffers - Number of buffers in the ring.
+           [key=buffers, units=buffers, default=15, type=int]
+         * Async buffers - Number of async usb buffers (advanced).
+           [key=asyncBuffs, units=buffers, default=0, type=int]
       Antennas: RX
       Full gain range: [0, 49.6] dB
         TUNER gain range: [0, 49.6] dB
-      Full freq range: [27, 1764] MHz
-        RF freq range: [27, 1764] MHz
-      Sample rates: [0.25, 3.2] MHz
+      Full freq range: [23.999, 1764] MHz
+        RF freq range: [24, 1764] MHz
+        CORR freq range: [-0.001, 0.001] MHz
+      Sample rates: 0.25, 1.024, 1.536, 1.792, 1.92, 2.048, 2.16, 2.56, 2.88, 3.2 MSps
